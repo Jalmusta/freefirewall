@@ -8,7 +8,9 @@
 # run_privileged never escalates while a test root is set.
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# Resolved the way the uninstaller resolves its own path (#953): it restarts itself
+# through sudo by that path, and a checkout behind a symlink would not match it.
+ROOT="$(CDPATH= cd -P -- "$(dirname -- "$0")/.." >/dev/null && pwd)"
 UNINSTALL="$ROOT/Scripts/uninstall_freefirewall.sh"
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/freesnitch-uninstall-safety.XXXXXX")"
 trap '[[ -n "${FREESNITCH_KEEP_WORK:-}" ]] || rm -rf "$WORK"' EXIT
