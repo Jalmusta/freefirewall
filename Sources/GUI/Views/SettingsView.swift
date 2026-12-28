@@ -434,8 +434,7 @@ struct SettingsView: View {
             }
             if systemDNS.enabled, let unencrypted = systemDNS.unencryptedRecently, unencrypted > 0 {
                 // The caption says this can happen; this says it did (#806).
-                Label(String(localized: "\(unencrypted) lookups went to your network's DNS unencrypted in the last 10 minutes, because the DNS over HTTPS server did not answer them.",
-                             comment: "The number counts DNS lookups."),
+                Label(unencryptedLookups(unencrypted),
                       systemImage: "lock.open.fill")
                     .font(.caption).foregroundColor(.orange)
                     .fixedSize(horizontal: false, vertical: true)
@@ -459,6 +458,15 @@ struct SettingsView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+
+    /// Names the backup too when one is set, since both have to fail first.
+    private func unencryptedLookups(_ count: Int) -> String {
+        state.dohBackup?.url == nil
+            ? String(localized: "\(count) lookups went to your network's DNS unencrypted in the last 10 minutes, because the DNS over HTTPS server did not answer them.",
+                     comment: "The number counts DNS lookups.")
+            : String(localized: "\(count) lookups went to your network's DNS unencrypted in the last 10 minutes, because neither the DNS over HTTPS server nor its backup answered them.",
+                     comment: "The number counts DNS lookups.")
     }
 
     private func systemDNSCaption(_ systemDNS: SystemDNSStatus) -> String {
@@ -571,7 +579,7 @@ struct SettingsView: View {
             return
         }
         if !backup.isEmpty, backup == savedDoH {
-            backupError = String(localized: "This is already the first server.")
+            backupError = String(localized: "This is already the upstream.")
             return
         }
         backupError = nil
@@ -592,10 +600,10 @@ struct SettingsView: View {
         if let error = backupError ?? state.dohBackupFailure, state.helperConnected {
             Text(error).font(.caption).foregroundColor(.red)
         }
-        Text("The backup server is asked only when the first one can't be reached.")
+        Text("The backup server is asked only when the upstream can't be reached.")
             .font(.caption).foregroundColor(.secondary)
         if status.url != nil, status.answeredRecently > 0 {
-            Label(String(localized: "The backup server answered \(status.answeredRecently) lookups in the last 10 minutes, because the first server could not be reached.",
+            Label(String(localized: "The backup server answered \(status.answeredRecently) lookups in the last 10 minutes, because the upstream could not be reached.",
                          comment: "The number counts DNS lookups."),
                   systemImage: "arrow.triangle.branch")
                 .font(.caption).foregroundColor(.orange)

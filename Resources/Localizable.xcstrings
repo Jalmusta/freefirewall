@@ -16385,6 +16385,59 @@
         }
       }
     },
+    "%lld lookups went to your network's DNS unencrypted in the last 10 minutes, because neither the DNS over HTTPS server nor its backup answered them." : {
+      "comment" : "The number counts DNS lookups.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld lookup went to your network's DNS unencrypted in the last 10 minutes, because neither the DNS over HTTPS server nor its backup answered it."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld lookups went to your network's DNS unencrypted in the last 10 minutes, because neither the DNS over HTTPS server nor its backup answered them."
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld запрос за последние 10 минут ушёл на DNS вашей сети без шифрования, потому что на него не ответили ни сервер DNS over HTTPS, ни резервный."
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld запроса за последние 10 минут ушли на DNS вашей сети без шифрования, потому что на них не ответили ни сервер DNS over HTTPS, ни резервный."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld запросов за последние 10 минут ушли на DNS вашей сети без шифрования, потому что на них не ответили ни сервер DNS over HTTPS, ни резервный."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld запроса за последние 10 минут ушли на DNS вашей сети без шифрования, потому что на них не ответили ни сервер DNS over HTTPS, ни резервный."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Backup" : {
       "localizations" : {
         "ru" : {
@@ -16405,12 +16458,12 @@
         }
       }
     },
-    "This is already the first server." : {
+    "This is already the upstream." : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Это уже основной сервер."
+            "value" : "Это уже вышестоящий сервер."
           }
         }
       }
@@ -16425,17 +16478,17 @@
         }
       }
     },
-    "The backup server is asked only when the first one can't be reached." : {
+    "The backup server is asked only when the upstream can't be reached." : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Резервный сервер используется, только когда основной недоступен."
+            "value" : "Резервный сервер используется, только когда вышестоящий недоступен."
           }
         }
       }
     },
-    "The backup server answered %lld lookups in the last 10 minutes, because the first server could not be reached." : {
+    "The backup server answered %lld lookups in the last 10 minutes, because the upstream could not be reached." : {
       "comment" : "The number counts DNS lookups.",
       "localizations" : {
         "en" : {
@@ -16444,13 +16497,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "The backup server answered %lld lookup in the last 10 minutes, because the first server could not be reached."
+                  "value" : "The backup server answered %lld lookup in the last 10 minutes, because the upstream could not be reached."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "The backup server answered %lld lookups in the last 10 minutes, because the first server could not be reached."
+                  "value" : "The backup server answered %lld lookups in the last 10 minutes, because the upstream could not be reached."
                 }
               }
             }
@@ -16462,25 +16515,25 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "За последние 10 минут резервный сервер ответил на %lld запрос, потому что основной сервер был недоступен."
+                  "value" : "За последние 10 минут резервный сервер ответил на %lld запрос, потому что вышестоящий сервер был недоступен."
                 }
               },
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "За последние 10 минут резервный сервер ответил на %lld запроса, потому что основной сервер был недоступен."
+                  "value" : "За последние 10 минут резервный сервер ответил на %lld запроса, потому что вышестоящий сервер был недоступен."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "За последние 10 минут резервный сервер ответил на %lld запросов, потому что основной сервер был недоступен."
+                  "value" : "За последние 10 минут резервный сервер ответил на %lld запросов, потому что вышестоящий сервер был недоступен."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "За последние 10 минут резервный сервер ответил на %lld запроса, потому что основной сервер был недоступен."
+                  "value" : "За последние 10 минут резервный сервер ответил на %lld запроса, потому что вышестоящий сервер был недоступен."
                 }
               }
             }
