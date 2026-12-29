@@ -262,7 +262,7 @@ What FreeFirewall does **not** do:
 
 - It does not collect telemetry, crash reports, or usage analytics.
 - It does not require an account, license check, or any kind of identity.
-- It sends network requests only to enabled blocklist sources, the address of a list you are adding (to read its title), the DoH resolver you pick, the offline geolocation and network owner data sources used for the Network Monitor, rdap.org and the regional registry it redirects to when you click Look Up Owner, and the configured Sparkle update feed.
+- It sends network requests only to enabled blocklist sources, the address of a list you are adding (to read its title), the DoH resolver you pick (and the backup, if you set one), the offline geolocation and network owner data sources used for the Network Monitor, rdap.org and the regional registry it redirects to when you click Look Up Owner, and the configured Sparkle update feed.
 - It does not modify your firewall or DNS settings until you turn on Enforcement in Settings.
 
 ## Screenshots
@@ -308,7 +308,7 @@ There is no fixed roadmap here, and pretending otherwise ages badly. Direction i
 
 **Is this a Little Snitch clone?** It is an independent open-source alternative with a deliberately similar user interface. The blocking engine, DNS proxy, and matcher are written from scratch. No Little Snitch source, assets, or proprietary plist formats are used. "Little Snitch" is a registered trademark of Objective Development Software GmbH. This project is not affiliated with or endorsed by Objective Development.
 
-**Does FreeFirewall send my traffic anywhere?** FreeFirewall itself has no telemetry, analytics, or phone-home service. It contacts enabled blocklist sources, the address of a list you are adding (to read its title), the DoH upstream you choose, the offline geolocation and network owner data sources used for the Network Monitor, and the configured Sparkle update feed. IP-to-country and network owner lookups use downloaded local data rather than a per-connection lookup service. The registration record for one address is fetched from rdap.org and the regional registry it redirects to only when you click Look Up Owner.
+**Does FreeFirewall send my traffic anywhere?** FreeFirewall itself has no telemetry, analytics, or phone-home service. It contacts enabled blocklist sources, the address of a list you are adding (to read its title), the DoH upstream you choose (and the backup, if you set one), the offline geolocation and network owner data sources used for the Network Monitor, and the configured Sparkle update feed. IP-to-country and network owner lookups use downloaded local data rather than a per-connection lookup service. The registration record for one address is fetched from rdap.org and the regional registry it redirects to only when you click Look Up Owner.
 
 **How does per-process filtering work?** The shipping build embeds a Network System Extension built from `Sources/NetExt/FilterDataProvider.swift`. It evaluates each new socket flow against the shared rules and can allow, drop, or pause it for a GUI decision. It needs user approval of the system extension on first launch. The contributor build, generated from `project.yml`, leaves that extension out so it can be built without provisioning profiles, and falls back to observation plus DNS and pfctl enforcement.
 
